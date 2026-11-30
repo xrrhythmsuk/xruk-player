@@ -1,4 +1,4 @@
-import {  repeat, crescendo } from "../../src/tuneHelper";
+import {  repeat, crescendo, decrescendo } from "../../src/tuneHelper";
 import sheet from "./tune-lab.pdf?no-inline"
 
 export default {
@@ -300,7 +300,6 @@ export default {
 			}
 		},
 		'Pale Horse (Draft), Pickup': {
-			description: "Automatically played before returning to main part",
 			re: '            X XX',
 			sn: '            X.XX'
 		},
@@ -341,7 +340,7 @@ export default {
 			ta: '@ls',
 			ag: '@ls',
 			sh: '@ls',
-			volumeHack: crescendo(25, 32)
+			volumeHack: Object.assign(decrescendo(32), crescendo(24, 32))
 		},
 		'Pale Horse (Draft), Sinister Pony Break': {
 			description: "*Hand up and down in waves in front of your face, like playing with a toy horse*",
@@ -360,6 +359,21 @@ export default {
 				sn: repeat(2, "Let's . . get . a pint . . and drink . it . . . ") +
 					"Let's . . get a . pint . . and drink . it x . x x"
 			}	
+		},
+		'Pale Horse (Draft), Sinister Pony Break (short)': {
+			description: "*Hand up and down in a wave in front of your face, other hand one horizontal finger*",
+			ls: 'X  XX X  XX X   ',
+			ms: '@ls',
+			hs: '@ls',
+			re: '@ls',
+			sn: 'X..XX.X..XX.X...',
+			ta: '@ls',
+			ag: '@ls',
+			sh: '@ls',
+			mnemonics: {
+				ls: "Let's get a pint and drink it",
+				sn: "Let's . . get . a pint . . and drink . it . . ."
+			}
 		},
 		'Tam Up (Hedgehog)': {
 			time: 6,
