@@ -1,13 +1,15 @@
 <script lang="ts">
 	/**
-	 * Renders a button with a dropdown menu that allows to pick a song from the current state as well as to create, copy, rename
-	 * and delete songs.
-	 * The selected current song is persisted in the state.
+	 * Renders a collapsible card, styled like the pattern list, that lists the songs in the current state and allows to
+	 * create, rename, copy and delete songs.
+	 * Clicking the header expands or collapses the list; clicking a song selects it. Both emit `navigate` so the
+	 * parent can navigate to the root /compose route.
 	 */
 	export default {};
 </script>
 
 <script setup lang="ts">
+	import { ref } from "vue";
 	import { useI18n } from '../../services/i18n';
 	import { injectStateRequired } from '../../services/state';
 	import { updateSong } from '../../state/song';
@@ -16,26 +18,33 @@
 	import { showConfirm, showPrompt } from '../utils/alert';
 	import vTooltip from "../utils/tooltip";
 	import { track } from '../../services/analytics';
+	import Collapse from '../utils/collapse.vue';
 
 	const props = defineProps<{
-		modelValue: number;
+		songIdx: number;
 	}>();
 
 	const emit = defineEmits<{
-		"update:modelValue": [modelValue: number];
+		"update:songIdx": [songIdx: number];
+		"navigate": [];
 	}>();
 
 	const i18n = useI18n();
 
 	const state = injectStateRequired();
 
-	const handleSelectSong = (songIdx: number) => {
-		if(props.modelValue == songIdx)
-			return;
+	const isOpen = ref(true);
 
-		stop();
+	const handleToggle = () => {
+		isOpen.value = !isOpen.value;
+		emit("navigate");
+	};
 
-		emit("update:modelValue", songIdx);
+	const handleSelectSong = (newSongIdx: number) => {
+		if(props.songIdx != newSongIdx)
+			emit("update:songIdx", newSongIdx);
+
+		emit("navigate");
 	};
 
 	const handleCreateSong = () => {
@@ -62,7 +71,7 @@
 		const copy = clone(state.value.songs[songIdx]);
 		copy.name = copy.name ? i18n.t("song-picker.copy-of-song-name", { name: copy.name }) : i18n.t("song-picker.copy-song-name");
 		const newIdx = createSong(state.value, copy, songIdx + 1);
-		if (props.modelValue == songIdx) {
+		if (props.songIdx == songIdx) {
 			handleSelectSong(newIdx);
 		}
 		track('composition_song_created');
@@ -82,48 +91,111 @@
 </script>
 
 <template>
-	<div class="dropdown bb-song-picker">
-		<button class="btn dropdown-toggle" data-bs-toggle="dropdown" data-ph-capture-attribute-action="song-menu">
-			<fa icon="music"/><span class="d-none d-sm-inline">{{' '}}{{getSongName(state, props.modelValue)}}</span>
-		</button>
-		<ul class="dropdown-menu">
-			<li v-for="(thisSong, idx) in state.songs" :key="idx">
-				<ul class="list-unstyled">
-					<li class="song-name flex-grow-1">
-						<a class="dropdown-item" :class="{ active: idx == props.modelValue }" href="javascript:" @click="handleSelectSong(idx)" draggable="false" data-ph-capture-attribute-action="select-song">{{getSongName(state, idx)}}</a>
-					</li>
-					<li class="rename"><a class="dropdown-item" :class="{ active: idx == props.modelValue }" href="javascript:" @click="handleRenameSong(idx)" v-tooltip="i18n.t('song-picker.rename-tooltip')" draggable="false" data-ph-capture-attribute-action="rename-song"><fa icon="pencil-alt"/></a></li>
-					<li class="copy"><a class="dropdown-item" :class="{ active: idx == props.modelValue }" href="javascript:" @click="handleCopySong(idx)" v-tooltip="i18n.t('song-picker.copy-tooltip')" draggable="false" data-ph-capture-attribute-action="copy-song"><fa icon="copy"/></a></li>
-					<li class="remove"><a class="dropdown-item" :class="{ active: idx == props.modelValue }" href="javascript:" @click="handleRemoveSong(idx)" v-tooltip="i18n.t('song-picker.remove-tooltip')" draggable="false" data-ph-capture-attribute-action="remove-song"><fa icon="trash"/></a></li>
-				</ul>
-			</li>
-			<li><hr class="dropdown-divider"></li>
-			<li><a class="dropdown-item" href="javascript:" @click="handleCreateSong()" draggable="false" data-ph-capture-attribute-action="new-song">{{i18n.t("song-picker.new-song")}}</a></li>
-		</ul>
+	<div class="card bb-song-picker">
+		<div class="card-header">
+			<div class="d-grid">
+				<button type="button" class="btn btn-link" :class="{'is-open': isOpen}" @click="handleToggle()">
+					<fa icon="music"/>
+					{{i18n.t("song-picker.title")}}
+					<fa icon="caret-down"/>
+				</button>
+			</div>
+		</div>
+		<Collapse :show="isOpen" :height="state.songs.length * 40 + 56">
+			<div class="card-body">
+				<div v-for="(thisSong, idx) in state.songs" :key="idx" class="song-item"
+					:class="{ active: idx == songIdx }">
+					<a href="javascript:" class="song-name flex-grow-1" @click="handleSelectSong(idx)" draggable="false"
+						data-ph-capture-attribute-action="select-song">
+						{{getSongName(state, idx)}}
+					</a>
+					<a href="javascript:" class="action rename" v-tooltip="i18n.t('song-picker.rename-tooltip')"
+						@click="handleRenameSong(idx)" draggable="false" data-ph-capture-attribute-action="rename-song"><fa icon="pencil-alt"/></a>
+					<a href="javascript:" class="action copy" v-tooltip="i18n.t('song-picker.copy-tooltip')"
+						@click="handleCopySong(idx)" draggable="false" data-ph-capture-attribute-action="copy-song"><fa icon="copy"/></a>
+					<a href="javascript:" class="action remove" v-tooltip="i18n.t('song-picker.remove-tooltip')"
+						@click="handleRemoveSong(idx)" draggable="false" data-ph-capture-attribute-action="remove-song"><fa icon="trash"/></a>
+				</div>
+				<hr class="dropdown-divider">
+				<a href="javascript:" class="new-song" @click="handleCreateSong()" draggable="false"
+					data-ph-capture-attribute-action="new-song"><fa icon="plus"/>{{" "}}{{i18n.t("song-picker.new-song")}}</a>
+			</div>
+		</Collapse>
 	</div>
 </template>
 
 <style lang="scss">
 	.bb-song-picker {
-		ul {
-			min-width: 250px;
-		}
+		margin-bottom: 8px;
+		border: none;
 
-		li.rename a, li.copy a, li.remove a {
-			padding: 0.25rem;
-		}
-
-		li.remove {
-			margin-right: 10px;
-		}
-
-		.list-unstyled {
-			display: flex;
-			align-items: center;
-		}
-
-		.dropdown-toggle {
+		.card-header {
 			background-color: var(--cyan);
+			padding: 0;
+			border: none;
+
+			.btn {
+				font-size: 1.425rem;
+				display: flex;
+				align-items: center;
+				text-align: left;
+				text-decoration: none;
+				color: inherit;
+				border: none;
+
+				.fa-caret-down {
+					transition: .2s linear rotate;
+					margin-left: auto;
+					margin-right: 10px;
+				}
+				&.is-open {
+					.fa-caret-down {
+						rotate: 180deg;
+					}
+				}
+			}
+		}
+
+		.card-body {
+			padding: 0 8px;
+
+			.song-item {
+				display: flex;
+				align-items: center;
+
+				a.song-name {
+					font-size: 1.425rem;
+					color: var(--bs-body-color);
+					text-decoration: none;
+					overflow: hidden;
+					text-overflow: ellipsis;
+					white-space: nowrap;
+				}
+
+				a.action {
+					color: var(--bs-body-color);
+					padding: 0.25rem;
+
+					&.remove {
+						margin-right: 10px;
+					}
+				}
+
+				&.active a.song-name {
+					font-weight: bold;
+				}
+			}
+
+			hr.dropdown-divider {
+				margin-left: 0;
+			}
+
+			a.new-song {
+				display: block;
+				font-size: 1.425rem;
+				color: var(--bs-body-color);
+				text-decoration: none;
+			}
 		}
 	}
 </style>

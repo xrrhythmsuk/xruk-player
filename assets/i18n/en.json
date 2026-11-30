@@ -46,9 +46,6 @@
 	"compose": {
 		"add-to-song-tooltip": "Add to song"
 	},
-	"song-list": {
-		"title": "Songs"
-	},
 	"history-picker": {
 		"import-error-title": "Errors while loading data",
 		"clear-title": "Clear history",
@@ -136,6 +133,7 @@
 		"customize-tooltip-used": "Used in song, cannot be disabled"
 	},
 	"song-picker": {
+		"title": "Songs",
 		"rename-title": "Enter song name",
 		"rename-ok": "Rename",
 		"copy-of-song-name": "Copy of {{name}}",

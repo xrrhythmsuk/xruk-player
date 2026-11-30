@@ -184,7 +184,7 @@
 			<div v-for="tune in visibleTunes" :key="tune.tuneName" class="card" :data-ph-capture-attribute-tune="tune.tuneName">
 				<div class="card-header">
 					<div class="d-grid">
-						<button type="button" class="btn btn-link" @click="toggleTune(tune.tuneName)" data-ph-capture-attribute-action="toggle-tune">
+						<button type="button" class="btn btn-link" :class="{'is-open': isOpened[tune.tuneName]}" @click="toggleTune(tune.tuneName)" data-ph-capture-attribute-action="toggle-tune">
 							{{getLocalizedDisplayName(tune.displayName)}}
 							<fa v-if="tune.isCustom" icon="star" v-tooltip="i18n.t('pattern-list.user-created-tune')"/>
 							<fa icon="caret-down"/>
@@ -263,17 +263,22 @@
 		}
 
 		.card-header button {
+			display: flex;
+			align-items: center;
 			text-align: left;
 			text-decoration: none;
 			color: inherit;
-			position: relative;
 			border: none;
 
 			.fa-caret-down {
-				position: absolute;
-				right: 10px;
-				top: 50%;
-				transform: translateY(-50%);
+				transition: .2s linear rotate;
+				margin-left: auto;
+				margin-right: 10px;
+			}
+			&.is-open {
+				.fa-caret-down {
+					rotate: 180deg;
+				}
 			}
 		}
 
