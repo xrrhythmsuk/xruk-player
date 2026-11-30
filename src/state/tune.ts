@@ -33,8 +33,7 @@ export function extendTune(tune: Tune, data: Partial<Tune>, selectPattern?: (pat
 			if(selectPattern && !selectPattern(patternName))
 				continue;
 
-			if(!tune.patterns[patternName])
-				tune.patterns[patternName] = normalizePattern(data.patterns[patternName]);
+			tune.patterns[patternName] = normalizePattern(data.patterns[patternName]);
 		}
 	}
 }
