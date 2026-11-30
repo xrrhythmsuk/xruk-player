@@ -10,9 +10,11 @@
 	import { getPatternFromState, selectSong } from "../../state/state";
 	import HistoryPicker from "./history-picker.vue";
 	import SongPlayer from "./song-player.vue";
+	import SongList from "./song-list.vue";
 	import { clone, useRefWithOverride } from "../../utils";
 	import TuneView from "../tune-view.vue";
 	import { useI18n } from "../../services/i18n";
+	import { track } from "../../services/analytics";
 
 	const props = defineProps<{
 		history: History;
@@ -73,6 +75,7 @@
 			return;
 
 		appendSongPart(song, allInstruments([ tuneName, patternName ]), state.value);
+		track('composition_pattern_added_to_song');
 
 		await nextTick();
 		const el = tuneViewRef.value?.$el as HTMLElement | undefined;
@@ -83,32 +86,43 @@
 </script>
 
 <template>
-	<TuneView
-		ref="tuneViewRef"
-		class="bb-compose"
-		:tuneName="expandTune"
-		:patternName="editingPattern ? editPattern : undefined"
-		:readonly="false"
-		closeHref="#/compose/"
-		:sidebarToggleContainer="sidebarToggleContainer"
-		@update:tuneName="expandTune = $event"
-		@close="expandTune = undefined; editPattern = undefined"
-	>
-		<PatternList
-			v-slot="slotProps"
-			v-model:expandTune="expandTune"
-			v-model:editPattern="editPattern"
-			v-model:isDraggingPattern="isDraggingPattern"
+	<div data-ph-capture-attribute-section="compose">
+		<TuneView
+			ref="tuneViewRef"
+			class="bb-compose"
+			:tuneName="expandTune"
+			:patternName="editingPattern ? editPattern : undefined"
+			:readonly="false"
+			closeHref="#/compose/"
+			:sidebarToggleContainer="sidebarToggleContainer"
+			@update:tuneName="expandTune = $event"
+			@close="expandTune = undefined; editPattern = undefined"
 		>
-			<PatternPlaceholderItem><a href="javascript:" v-tooltip="i18n.t('compose.add-to-song-tooltip')" @click="patternClick(slotProps.tuneName, slotProps.patternName)" draggable="false"><fa icon="plus"/></a></PatternPlaceholderItem>
-		</PatternList>
+			<div class="sidebar-content">
+				<SongList v-model:songIdx="songIdx" @navigate="expandTune = undefined; editPattern = undefined" />
 
-		<template v-slot:empty>
-			<SongPlayer v-model:songIdx="songIdx" v-model:isDraggingPattern="isDraggingPattern">
-				<template v-slot:toolbar-right>
-					<HistoryPicker :history="history" />
-				</template>
-			</SongPlayer>
-		</template>
-	</TuneView>
+				<PatternList
+					v-slot="slotProps"
+					v-model:expandTune="expandTune"
+					v-model:editPattern="editPattern"
+					v-model:isDraggingPattern="isDraggingPattern"
+				>
+					<PatternPlaceholderItem><a href="javascript:" v-tooltip="i18n.t('compose.add-to-song-tooltip')" @click="patternClick(slotProps.tuneName, slotProps.patternName)" draggable="false" data-ph-capture-attribute-action="add-to-song"><fa icon="plus"/></a></PatternPlaceholderItem>
+				</PatternList>
+			</div>
+			<template v-slot:empty>
+				<SongPlayer v-model:songIdx="songIdx" v-model:isDraggingPattern="isDraggingPattern">
+					<template v-slot:toolbar-right>
+						<HistoryPicker :history="history" />
+					</template>
+				</SongPlayer>
+			</template>
+		</TuneView>
+	</div>
 </template>
+
+<style lang="scss" scoped>
+	.sidebar-content {
+		padding:var(--padding) 0;
+	}
+</style>

@@ -1,6 +1,7 @@
 import { computed, ref, Ref, watch } from "vue"
 import { match, compile } from "path-to-regexp"
 import { stringToObject } from "../utils"
+import { trackPageview } from "./analytics"
 
 export type Route =
 	{
@@ -152,14 +153,11 @@ export function useRouter(path: Ref<string>): Ref<Route> {
 
 	watch(route, () => {
 		path.value = routeToPath(route.value)
+		trackPageview(routeToMatch(route.value).name, {
+			tune_name: "tuneName" in route.value ? route.value.tuneName : undefined,
+			pattern_name: "patternName" in route.value ? route.value.patternName : undefined
+		})
 	}, { immediate: true, deep: true })
-
-	watch(route, () => {
-		const hotjar = (window as Window & { hj?: (...args: [string, string]) => void }).hj
-		if (typeof hotjar === "function") {
-			hotjar("stateChange", routeToMatch(route.value).name)
-		}
-	}, { deep: true, immediate: true })
 
 	return route
 }

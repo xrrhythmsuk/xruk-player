@@ -6,6 +6,7 @@
 	import { useI18n } from "../../services/i18n";
 	import { useModal } from "../utils/modal";
 	import vValidity from "../utils/validity";
+	import { track } from "../../services/analytics";
 
 	const props = defineProps<{
 		initialTuneName?: string;
@@ -56,6 +57,7 @@
 		const data = { description: description.value || undefined };
 		if (isNew.value) {
 			createTune(state.value, newName, data);
+			track('composition_tune_created');
 		} else {
 			renameTune(state.value, props.initialTuneName!, newName);
 			state.value.tunes[newName].description = data.description;
@@ -69,7 +71,7 @@
 	<Teleport to="body">
 		<div class="modal fade bb-pattern-editor-dialog" tabindex="-1" aria-hidden="true" ref="modalRef">
 			<div class="modal-dialog">
-				<form class="modal-content" @submit.prevent="submit()" novalidate ref="formRef" :class="{ 'was-validated': formTouched }">
+				<form class="modal-content" @submit.prevent="submit()" novalidate ref="formRef" :class="{ 'was-validated': formTouched }" data-ph-capture-attribute-dialog="rename-tune">
 					<div class="modal-header">
 						<h1 class="modal-title fs-5">{{title}}</h1>
 						<button type="button" class="btn-close" data-bs-dismiss="modal" :aria-label="i18n.t('general.dialog-close')"></button>
@@ -90,8 +92,8 @@
 						</div>
 					</div>
 					<div class="modal-footer">
-						<button type="button" class="btn btn-secondary" @click="modal.hide()">{{i18n.t('general.dialog-cancel')}}</button>
-						<button type="submit" class="btn btn-primary">{{i18n.t(isNew ? 'pattern-list.create-tune-ok' : 'pattern-list.rename-tune-ok')}}</button>
+						<button type="button" class="btn btn-secondary" @click="modal.hide()" data-ph-capture-attribute-action="cancel">{{i18n.t('general.dialog-cancel')}}</button>
+						<button type="submit" class="btn btn-primary" data-ph-capture-attribute-action="ok">{{i18n.t(isNew ? 'pattern-list.create-tune-ok' : 'pattern-list.rename-tune-ok')}}</button>
 					</div>
 				</form>
 			</div>
