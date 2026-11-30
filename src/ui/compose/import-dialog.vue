@@ -165,7 +165,7 @@
 	const doImport = () => {
 		if(parsed.value.state) {
 			extendState(state.value, parsed.value.state, (songIdx) => songInfo.value[songIdx].shouldImport, (tuneName, patternName) => tuneInfo.value[tuneName].patterns[patternName].shouldImport);
-			track('composition_imported');
+			track('composition_imported', { means: 'file-or-paste' });
 		}
 
 		modal.hide();

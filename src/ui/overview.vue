@@ -11,6 +11,7 @@ import { useRefWithOverride } from "../utils"
 import { useI18n } from "../services/i18n"
 import About from "./overview/about.vue"
 import { showAlert } from "./utils/alert"
+import { track } from "../services/analytics"
 
 const props = defineProps<{
 	storage: Record<string, string>
@@ -42,6 +43,8 @@ watch(route, async () => {
 		const errors = history.loadEncodedString(importData)
 		if (errors.length > 0) {
 			void showAlert({ title: () => i18n.t("history-picker.import-error-title"), message: errors.join("\n"), variant: "warning" })
+		} else {
+			track('composition_imported', { means: 'link' });
 		}
 	}
 }, { deep: true, immediate: true })

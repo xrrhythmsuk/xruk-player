@@ -75,7 +75,7 @@
 			return;
 
 		appendSongPart(song, allInstruments([ tuneName, patternName ]), state.value);
-		track('composition_pattern_added');
+		track('composition_pattern_added_to_song');
 
 		await nextTick();
 		const el = tuneViewRef.value?.$el as HTMLElement | undefined;

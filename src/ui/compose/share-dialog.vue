@@ -12,6 +12,7 @@
 	import vTooltip from "../utils/tooltip";
 	import { getLocalizedDisplayName, useI18n } from '../../services/i18n';
 	import FileSaver from 'file-saver';
+	import { track } from '../../services/analytics';
 
 	const props = defineProps<{
 		linkPattern?: PatternReference;
@@ -145,18 +146,21 @@
 			url: url.value
 		})
 
+		track('composition_exported', { means: 'native-share' });
 	}
 
 	const copyLink = () => {
 		void window.navigator.clipboard.writeText(url.value)
 		hide()
+		track('composition_exported', { means: 'share-link' });
 	}
 
 
-	const save = () => { 
+	const save = () => {
 		hide()
 		const blob = new Blob([rawStringUncompressed.value], { type: 'application/rhythm+json' });
 		FileSaver.saveAs(blob, `${props.tuneName || "tunes"}.rhythm`)
+		track('composition_exported', { means: 'rhythm-file' });
 	}
 </script>
 

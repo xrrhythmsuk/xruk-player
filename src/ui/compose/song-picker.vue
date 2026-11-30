@@ -43,6 +43,7 @@
 
 		const idx = createSong(state.value, undefined, undefined, true);
 		handleSelectSong(idx);
+		track('composition_song_created');
 	};
 
 	const handleRenameSong = async (songIdx: number) => {
@@ -64,6 +65,7 @@
 		if (props.modelValue == songIdx) {
 			handleSelectSong(newIdx);
 		}
+		track('composition_song_created');
 	};
 
 	const handleRemoveSong = async (songIdx: number) => {

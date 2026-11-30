@@ -39,7 +39,7 @@ export async function download({ type, player, filename }: ExportArgs): Promise<
 		});
 
 		FileSaver.saveAs(blob, `${filename}.${type}`);
-		track('composition_exported', { export_format: type });
+		track('composition_exported', { means: type });
 	} catch(err: any) {
 		if (err instanceof DOMException && err.name === "AbortError") {
 			return;
