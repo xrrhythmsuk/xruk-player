@@ -9,7 +9,6 @@
 	import AdvancedEditorDialog from "./advanced-editor-dialog.vue";
 	import { injectStateRequired } from "../../services/state";
 	import { computed, ref } from "vue";
-	import SongPicker from "./song-picker.vue";
 	import PlayPauseStopButton from "../play-pause-stop-button.vue";
 	import { download, ExportType } from "../utils/export";
 	import { useI18n } from "../../services/i18n";
@@ -66,8 +65,6 @@
 		<PlaybackSettingsPicker v-model="state.playbackSettings" tooltip-placement="bottom" />
 		
 		<div class="divider"></div>
-
-		<SongPicker v-model="songIdx"/>
 
 		<div class="dropdown">
 			<button class="btn btn-secondary dropdown-toggle" data-bs-toggle="dropdown" data-ph-capture-attribute-action="tools">

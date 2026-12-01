@@ -10,7 +10,7 @@
 	import { getPatternFromState, selectSong } from "../../state/state";
 	import HistoryPicker from "./history-picker.vue";
 	import SongPlayer from "./song-player.vue";
-	import SongList from "./song-list.vue";
+	import SongPicker from "./song-picker.vue";
 	import { clone, useRefWithOverride } from "../../utils";
 	import TuneView from "../tune-view.vue";
 	import { useI18n } from "../../services/i18n";
@@ -99,7 +99,7 @@
 			@close="expandTune = undefined; editPattern = undefined"
 		>
 			<div class="sidebar-content">
-				<SongList v-model:songIdx="songIdx" @navigate="expandTune = undefined; editPattern = undefined" />
+				<SongPicker v-model:songIdx="songIdx" @navigate="expandTune = undefined; editPattern = undefined" />
 
 				<PatternList
 					v-slot="slotProps"
