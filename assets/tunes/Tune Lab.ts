@@ -221,8 +221,8 @@ export default {
 				ls: crescendo(17),
 				ms: crescendo(17),
 				hs: crescendo(17),
-				re: crescendo(17, 17),
-				sn: crescendo(17, 17)
+				re: crescendo(17, 16),
+				sn: crescendo(17, 16)
 			}
 		},
 		'Clock Hands': {
