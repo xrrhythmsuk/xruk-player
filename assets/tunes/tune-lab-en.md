@@ -97,14 +97,17 @@ People often find them disorientating, though, and for things like inverting Pro
 Sign: *Hold out a pint glass, then put it upside down on your head*  
 Difficulty: Hard
 
-_Description coming soon!_
+A rolling, racing tune that was years and several band camps in the making and with a surdo line that’ll bring back memories of the [classic 90s electronic tune Phat Planet by Left Field](https://youtu.be/LDkmaNfBOtU) used in an equally [classic 90s Guinness advert](https://youtu.be/w9ogzVyTtcw) featuring surfers and white horses made of waves. There’s a bit of a [more recent electronic tune](https://youtu.be/CB5cKdTUm0c?si=_d3UFUXS8bpNs3Uf) sampled in there too.
 
-The tune has a [**pickup**](/#/listen/Tune%20Lab/Pale%20Horse%20(Draft)%2C%20Break%203): when there’s a break, one or more instruments (snare and repi here) can play the last beat or so of their main part or some other short set phrase before going back into the main tune, especially if the break ends with a few beats of silence. This is a classic samba feature and can be brought in with e.g. the high surdos in Samba Reggae, like at the end of its numbered breaks.
+Designed to be played with – its parts splice nicely into other tunes such as Karla, Drum & Bass and Angel. The first time it was played in its current form was to prove (successfully) to the drummers at band camp that they could learn a new tune in seven minutes. “Sinister Pony” is a previous working name. 
 
-* [**Break 1**](/#/listen/Tune%20Lab/Pale%20Horse%20(Draft)%2C%20Break%201) has everyone play a pickup-like phrase at the end of each bar while snare and shaker carry on
+This tune has a [**pickup**](/#/listen/Tune%20Lab/Pale%20Horse%20(Draft)%2C%20Break%203): when there’s a break, one or more instruments (snare and repi here) can play the last beat or so of their main part or some other short set phrase before going back into the main tune, especially if the break ends with a few beats of silence. This is a classic samba feature and can be brought in with e.g. the high surdos in Samba Reggae, like at the end of its numbered breaks. The band can be encouraged to play a pre-agreed pickup by signing *pinch fingers and lift upwards*.
+
+* [**Break 1**](/#/listen/Tune%20Lab/Pale%20Horse%20(Draft)%2C%20Break%201) has everyone play a pickup-like phrase at the end of each bar while snare and shaker carry on. Also works well as a looping alternate line for one or more instruments
 * [**Break 2**](/#/listen/Tune%20Lab/Pale%20Horse%20(Draft)%2C%20Break%202) is an [alternate surdo line](/#/listen/Tune%20Lab/Pale%20Horse%20(Draft)%2C%20Tune%20(Surdos%20Break%202))
-* [**Break 3**](/#/listen/Tune%20Lab/Pale%20Horse%20(Draft)%2C%20Break%203) is a slightly longer one with everyone against the snare and goes from quiet to loud from the third bar
+* [**Break 3**](/#/listen/Tune%20Lab/Pale%20Horse%20(Draft)%2C%20Break%203) is a slightly longer one with everyone against the snare. It goes from loud down to quiet in its first two bars, then back up to loud over the next two
 * The [**Sinister Pony Break**](/#/listen/Tune%20Lab/Pale%20Horse%20(Draft)%2C%20Sinister%20Pony%20Break) _(Hand up and down in waves in front of your face, like playing with a toy horse)_ is a riff on the Karla Break but based on the low surdo part
+  * There’s a [short version](/#/listen/Tune%20Lab/Pale%20Horse%20(Draft)%2C%20Sinister%20Pony%20Break%20(short)) _(Same sign but just one wave, other hand one horizontal finger_) that has everybody playing the phrase once at full volume
 
 ### [Tam Up](/#/listen/Tune%20Lab/Tam%20Up%20(Hedgehog))
 Sign: *Lift tam sign up to the sky* (or tams just do it automatically)
