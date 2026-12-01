@@ -3,7 +3,7 @@ import { CompressedSongs, compressSongs } from "../state/song";
 import { CompressedState, compressSongsAndTunes, createSong, extendState, extendStateFromCompressed, normalizeState } from "../state/state";
 import { computedProperties, objectToString, stringToObject } from "../utils";
 import { isEqual } from "lodash-es";
-import { computed, Ref, effectScope, ref, toRaw, watch } from "vue";
+import { computed, nextTick, Ref, effectScope, ref, toRaw, watch } from "vue";
 import defaultTunes from "../defaultTunes";
 
 const storageKeyPrefix = "bbState-";
@@ -18,6 +18,7 @@ export class History {
 	_compressedState = ref<object>();
 	currentKey = ref<number>();
 	_scope = effectScope();
+	_suppressSave = false;
 
 	constructor(storage: Record<string, string>) {
 		this._scope.run(() => {
@@ -106,6 +107,8 @@ export class History {
 
 		this.currentKey.value = key;
 		this._storage.bbState = `${key}`;
+		this._suppressSave = true;
+		void nextTick(() => { this._suppressSave = false; });
 		this._loadFromCompressed(decoded);
 	}
 
@@ -144,6 +147,9 @@ export class History {
 	}
 
 	saveCurrentState(): void {
+		if (this._suppressSave)
+			return;
+
 		const obj = toRaw(this._compressedState.value!);
 		if(Object.keys(obj).length == 0 || (this.currentKey.value && this._storageDecoded[`bbState-${this.currentKey.value}`] && isEqual(obj, toRaw(this._storageDecoded[`bbState-${this.currentKey.value}`]) || {})))
 			return;
