@@ -94,7 +94,7 @@ People often find them disorientating, though, and for things like inverting Pro
 ## Band Camp 2026
 
 ### [Pale Horse (Draft)](/#/listen/Tune%20Lab/Pale%20Horse%20(Draft))
-Sign: *Hold out a pint glass, then put it upside down on your head*  
+Sign: *Hold out a pint glass in left hand, then put it upside down on your head*  
 Difficulty: Hard
 
 A rolling, racing tune that was years and several band camps in the making and with a surdo line that’ll bring back memories of the [classic 90s electronic tune Phat Planet by Left Field](https://youtu.be/LDkmaNfBOtU) used in an equally [classic 90s Guinness advert](https://youtu.be/w9ogzVyTtcw) featuring surfers and white horses made of waves. There’s a bit of a [more recent electronic tune](https://youtu.be/CB5cKdTUm0c?si=_d3UFUXS8bpNs3Uf) sampled in there too.
