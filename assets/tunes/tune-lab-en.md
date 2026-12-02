@@ -53,7 +53,7 @@ A standout from the 2025 band camp that spent quite a bit of time outside of the
 Sign: *Play with a steering wheel*  
 Difficulty: Medium
 
-Another old Barking Bateria/Rhythms of Resistance tune, pronounced something like _no-vuh ba-LANCE-uh_ (“ç” is just pronounced like an “s” as in French) and meaning “new balance” in Portuguese. As you can see from the [version on the RoR Player](https://player.rhythms-of-resistance.org/#/listen/Nova%20Balanca/) (which also doesn’t seem to get played), we’ve changed the tune a little, mostly in making the sign look different to Aeroplane Break and lightly redoing Break 1.  
+Another old Barking Bateria/Rhythms of Resistance tune, pronounced something like _no-vuh ba-LANCE-uh_ (“ç” is just pronounced like an “s”, as in French) and meaning “new balance” in Portuguese. As you can see from the [version on the RoR Player](https://player.rhythms-of-resistance.org/#/listen/Nova%20Balanca/) (which also doesn’t seem to get played), we’ve changed the tune a little, mostly in making the sign look different to Aeroplane Break and lightly redoing Break 1.  
 
 As the name suggests the surdos and snares/repis swing backwards and forwards among themselves, while agogôs helpfully play the same part as in Karla and tams follow.
 
@@ -97,11 +97,13 @@ People often find them disorientating, though, and for things like inverting Pro
 Sign: *Hold out a pint glass in left hand, then put it upside down on your head*  
 Difficulty: Hard
 
+_(Full mnemonics to follow_)
+
 A rolling, racing tune that was years and several band camps in the making and with a surdo line that’ll bring back memories of the [classic 90s electronic tune Phat Planet by Left Field](https://youtu.be/LDkmaNfBOtU) used in an equally [classic 90s Guinness advert](https://youtu.be/w9ogzVyTtcw) featuring surfers and white horses made of waves. There’s a bit of a [more recent electronic tune](https://youtu.be/CB5cKdTUm0c?si=_d3UFUXS8bpNs3Uf) sampled in there too.
 
-Designed to be played with – its parts splice nicely into other tunes such as Karla, Drum & Bass and Angel. The first time it was played in its current form was to prove (successfully) to the drummers at band camp that they could learn a new tune in seven minutes. “Sinister Pony” is a previous working name. 
+Designed to be played with – its parts splice nicely into other tunes such as Karla, Drum & Bass and Angel. The first time it was played in its current form was  proving to the drummers at band camp that they could learn a new tune in seven minutes. “Sinister Pony” is a previous working name. 
 
-This tune has a [**pickup**](/#/listen/Tune%20Lab/Pale%20Horse%20(Draft)%2C%20Break%203): when there’s a break, one or more instruments (snare and repi here) can play the last beat or so of their main part or some other short set phrase before going back into the main tune, especially if the break ends with a few beats of silence. This is a classic samba feature and can be brought in with e.g. the high surdos in Samba Reggae, like at the end of its numbered breaks. The band can be encouraged to play a pre-agreed pickup by signing *pinch fingers and lift upwards*.
+This tune has a [**pickup**](/#/listen/Tune%20Lab/Pale%20Horse%20(Draft)%2C%20Break%203) (band just does it automatically or _pinch fingers and lift upwards_): when there’s a break, one or more instruments (snare and repi here) can play the last beat or so of their main part or some other short set phrase before going back into the main tune, especially if the break ends with a few beats of silence. This is a classic samba feature and can be brought in with e.g. the high surdos in Samba Reggae, like at the end of its numbered breaks.
 
 * [**Break 1**](/#/listen/Tune%20Lab/Pale%20Horse%20(Draft)%2C%20Break%201) has everyone play a pickup-like phrase at the end of each bar while snare and shaker carry on. Also works well as a looping alternate line for one or more instruments
 * [**Break 2**](/#/listen/Tune%20Lab/Pale%20Horse%20(Draft)%2C%20Break%202) is an [alternate surdo line](/#/listen/Tune%20Lab/Pale%20Horse%20(Draft)%2C%20Tune%20(Surdos%20Break%202))
@@ -112,14 +114,14 @@ This tune has a [**pickup**](/#/listen/Tune%20Lab/Pale%20Horse%20(Draft)%2C%20Br
 ### [Tam Up](/#/listen/Tune%20Lab/Tam%20Up%20(Hedgehog))
 Sign: *Lift tam sign up to the sky* (or tams just do it automatically)
 
-In real samba, tams often play an intro phrase before going into their main part, which can incorporate the end of their normal part (like a pickup). Here’s a version that goes with Hedgehog. For maximum effect, move the tam over your head in a rainbow while you do it!
+In real samba, tams often play an intro phrase before going into their main part, which can incorporate the end of their normal part (like a pickup). Here’s a version that goes with Hedgehog. For maximum effect, move the tam over your head in a rainbow while you do it.
 
 ### [Copycat Break](/#/listen/Tune%20Lab/Copycat%20(one%20example))
 Sign: *Like Call Break sign but with one hand and slower*
 
 Another feature from real samba is long and involved call breaks with a lot of repi improvisation. This break lets us get a taste of this – it starts and ends with the copycat phrase (*“How ’bout that, how bout that, are you ready to copycat?” ”How ’bout that, how ’bout that, yep we’re ready to copycat”*), but between then one repi plays whatever phrases they like and the band copies. The audio above is just one example.  
 
-It can help for the repi to point to themselves when they’re leading and to the band when it’s their turn to copy, which as it only leaves them one stick on the drum also helps avoiding asking one-stick instruments to copy anything too busy. Best to keep it short and simple, and don’t be afraid of repeating a phrase.
+It can help for the repi to point to themselves when they’re leading and to the band when it’s their turn to copy, which is good for one-stick instruments as the repi only has one stick on the drum themselves. Best to keep it short and simple, and don’t be afraid of repeating a phrase. It actually sounds better that way!
 
 ### Hedgehog Shout
 Sign: *Hedgehog tune sign in one hand, mime shouting with the other*
