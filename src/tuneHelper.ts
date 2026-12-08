@@ -13,17 +13,17 @@ export function repeat(n: number, pattern: string): string {
 
 export function crescendo(length: number, start: number = 0): LegacyVolumeHack {
 	const r: LegacyVolumeHack = {};
-	const a = .05;
-	const b = (1 - a) / (length - 1);
+	const startVolume = .2;
+	const volumeStep = (1 - startVolume) / (length - 1);
 	for (let i = 0; i < length; i++)
-		r[start + i] = a + b * i;
+		r[start + i] = startVolume + volumeStep * i;
 	return r;
 }
 
 export function decrescendo(length: number): LegacyVolumeHack {
 	const r: LegacyVolumeHack = {};
-	const b = 0.95 / (length - 1);
+	const volumeStep = 0.8 / (length - 1);
 	for (let i = 0; i < length; i++)
-		r[i] = 1 - b * i;
+		r[i] = 1 - volumeStep * i;
 	return r;
 }

@@ -99,7 +99,7 @@ export default {
                 sn: "Stop . wea . ring . . cu . stard? . . Nah Wea . ring . . cu . stard's . . great My pants Feel great Full Of Cu-stard"
             }
         },
-        'Break 5 (Hardcore)': {
+        'e.g. Break 5 (Hardcore)': {
             ls: repeat(4, '              X X             X X     X X     X X   X   X   X   '),
             ms: repeat(2, '              XXX             XXX             XXX       XXXXXXXX') + repeat(2, 'X X X X X X X XXX X X X X X X XXX X X X X X X XXX X X X XXXXXXXX'),
             hs: '@ms',
