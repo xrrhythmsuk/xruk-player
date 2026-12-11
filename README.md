@@ -24,7 +24,7 @@ The technologies used are:
 * [i18next](https://www.i18next.com/) for internationalization and [Weblate](https://weblate.org/) to manage translations.
 
 
-Contribute new tunes
+<!--Contribute new tunes
 ====================
 
 Please see the [contribution guide](https://player-docs.rhythms-of-resistance.org/guide/contribution/tunes.html) for instructions how to add new tunes to the player.
@@ -33,7 +33,7 @@ Please see the [contribution guide](https://player-docs.rhythms-of-resistance.or
 Contribute translations
 =======================
 
-Translations are managed on [Weblate](https://hosted.weblate.org/projects/ror-player/#information). Register there to start contributing.
+Translations are managed on [Weblate](https://hosted.weblate.org/projects/ror-player/#information). Register there to start contributing.-->
 
 
 Technical notes
