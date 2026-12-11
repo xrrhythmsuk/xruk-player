@@ -7,11 +7,14 @@ declare global {
 			parent: HTMLElement;
 			left: number;
 			scrollingDisabled: boolean;
+			targetLeft: number;
+			animation?: number;
+			lastUserScroll: number;
 		}
 	}
 }
 
-export function scrollToElement(element: HTMLElement, scrollFurther: boolean = false, force: boolean = false): void {
+export function scrollToElement(element: HTMLElement, scrollFurther: boolean = false, force: boolean = false, elementLeft?: number): void {
 	if(!element._bbScroll) {
 		let left = 0;
 		let curEl: HTMLElement | null = element.offsetParent as HTMLElement;
@@ -27,30 +30,81 @@ export function scrollToElement(element: HTMLElement, scrollFurther: boolean = f
 		if(!curEl)
 			return;
 
-		element._bbScroll = {
-			parent: curEl,
+		const parent = curEl;
+		const state: NonNullable<HTMLElement["_bbScroll"]> = {
+			parent,
 			left,
-			scrollingDisabled: false
+			scrollingDisabled: false,
+			targetLeft: parent.scrollLeft,
+			lastUserScroll: 0
 		};
-		element._bbScroll.parent.addEventListener("scroll", () => {
-			element._bbScroll!.scrollingDisabled = true;
-		});
+		element._bbScroll = state;
+
+		const pause = () => {
+			state.scrollingDisabled = true;
+			state.lastUserScroll = performance.now();
+			state.targetLeft = parent.scrollLeft;
+			if(state.animation != null) {
+				cancelAnimationFrame(state.animation);
+				state.animation = undefined;
+			}
+		};
+		// Pause auto-follow on user scrolling. The scrollbar does not dispatch pointer
+		// events, so we can't rely on pointerdown; instead we listen for `scroll` and
+		// ignore the events produced by our own animation (see `state.animation`).
+		const onScroll = () => {
+			if(state.animation != null || Math.abs(parent.scrollLeft - state.targetLeft) <= 1)
+				return;
+			pause();
+		};
+		parent.addEventListener("wheel", pause, { passive: true });
+		parent.addEventListener("touchstart", pause, { passive: true });
+		parent.addEventListener("scroll", onScroll, { passive: true });
 	}
 
+	const state = element._bbScroll;
+	const parent = state.parent;
+
 	if(force)
-		element._bbScroll.scrollingDisabled = false;
+		state.scrollingDisabled = false;
+
+	const left = (elementLeft ?? element.offsetLeft) + state.left;
+	const width = element.offsetWidth;
+	const parentWidth = parent.clientWidth;
+	const maxScroll = parent.scrollWidth - parentWidth;
+
+	if(state.scrollingDisabled) {
+		// Resume only once the user has stopped scrolling, otherwise we would start
+		// animating mid-drag and fight the user.
+		if(performance.now() - state.lastUserScroll > 200 &&
+			left >= parent.scrollLeft && left + width <= parent.scrollLeft + parentWidth) {
+			state.scrollingDisabled = false;
+			state.targetLeft = parent.scrollLeft;
+		}
+		return;
+	}
 
 	const fac1 = (scrollFurther ? 0.1 : 0);
-	const fac2 = (scrollFurther ? 0.4 : 0);
+	const fac2 = (scrollFurther ? 0.8 : 0);
 
-	const left = element.offsetLeft + element._bbScroll.left;
-	if(!element._bbScroll.scrollingDisabled) {
-		if(left + element.offsetWidth > element._bbScroll.parent.scrollLeft + element._bbScroll.parent.offsetWidth * (1-fac1))
-			element._bbScroll.parent.scroll({ left: left + element.offsetWidth - element._bbScroll.parent.offsetWidth * (1-fac2), behavior: 'smooth' });
-		else if(left < element._bbScroll.parent.scrollLeft)
-			element._bbScroll.parent.scroll({ left: left - element._bbScroll.parent.offsetWidth * fac2, behavior: 'smooth' });
-	} else if(left >= element._bbScroll.parent.scrollLeft && left + element.offsetWidth <= element._bbScroll.parent.scrollLeft + element._bbScroll.parent.offsetWidth)
-		element._bbScroll.scrollingDisabled = false;
+	if(left + width > state.targetLeft + parentWidth * (1-fac1))
+		state.targetLeft = Math.max(0, Math.min(left + width - parentWidth * (1-fac2), maxScroll));
+	else if(left < state.targetLeft)
+		state.targetLeft = Math.max(0, Math.min(left - parentWidth * fac2, maxScroll));
+
+	if(state.animation == null && Math.abs(parent.scrollLeft - state.targetLeft) > 0.5) {
+		const step = () => {
+			const diff = state.targetLeft - parent.scrollLeft;
+			if(Math.abs(diff) <= 0.5) {
+				parent.scrollLeft = state.targetLeft;
+				state.animation = undefined;
+				return;
+			}
+			parent.scrollLeft += diff * 0.6;
+			state.animation = requestAnimationFrame(step);
+		};
+		state.animation = requestAnimationFrame(step);
+	}
 }
 
 export function makeAbsoluteUrl(url: string): string {

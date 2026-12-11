@@ -5,11 +5,22 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "type": "chrome",
+            "command": "yarn dev",
+            "name": "Dev",
             "request": "launch",
-            "name": "Launch Chrome against localhost",
-            "url": "http://localhost:5173",
-            "webRoot": "${workspaceFolder}"
+            "type": "node-terminal",
+            "serverReadyAction": {
+                "pattern": "Local:\\s+https?://localhost:([0-9]+)",
+                "uriFormat": "http://localhost:%s",
+                "action": "startDebugging",
+                "name": "Dev Browser"
+            }
+        },
+        {
+            "type": "editor-browser",
+            "request": "launch",
+            "name": "Dev Browser",
+            "url": "http://localhost:5173"
         }
     ]
 }

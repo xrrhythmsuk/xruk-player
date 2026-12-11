@@ -283,7 +283,7 @@
 				text = words[i]
 			}
 			span++
-		}	
+		}
 		yield { span, text, class: getStrokeClass(length - span, instrumentKey) }
 	}
 
@@ -314,10 +314,8 @@
 			:title="i18n.t('general.dialog-close')"
 		><fa icon="window-close"/></a>
 			</span>
-
-			
 		</h1>
-		
+
 		<p v-if="patternDescriptionHtml" class="bb-pattern-description" v-html="patternDescriptionHtml"></p>
 
 		<PatternPlayerToolbar
@@ -398,6 +396,10 @@
 </template>
 
 <style lang="scss">
+	@import "bootstrap/scss/functions";
+	@import "bootstrap/scss/variables";
+	@import "bootstrap/scss/mixins";
+
 	.bb-pattern-description {
 		margin-bottom: 2rem;
 	}
@@ -408,9 +410,15 @@
 		padding: 1em 0;
 		position: relative;
 
+		@include media-breakpoint-down(sm) {
+			padding: 1em 0 1em 1em;
+			margin-left: -1em;
+			width:100vw;
+		}
+
 		.bb-pattern-player {
 			table-layout: fixed;
-			
+
 			.stroke {
 				min-width: 2.7ex;
 				border-right: 1px solid var(--bs-border-color);
@@ -421,12 +429,12 @@
 					background-color: var(--bb-modified);
 				}
 
-				&.current { 
+				&.current {
 					outline: 2px solid var(--bb-focus);
 				}
 			}
 
-			.mnemonic { 
+			.mnemonic {
 				font-style: italic;
 				text-align: left;
 			}
@@ -448,12 +456,14 @@
 				padding:2px 4px 0 0;
 			}
 
-			tr>*:first-child {
-				left: 0;
-				position: sticky;
+			@include media-breakpoint-up(sm) {
+				tr>*:first-child {
+					left: 0;
+					position: sticky;
+				}
 			}
 
-			th { 
+			th {
 				font-family: var(--heading-font);
 				background-color: var(--bs-body-bg);
 				z-index: 1;

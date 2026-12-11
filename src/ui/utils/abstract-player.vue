@@ -36,9 +36,10 @@
 		const beat = position != null ? (position - player._upbeat)/config.playTime : undefined;
 		emit("position", { position, beat, player });
 		if (position != null && beat != null) {
-			positionMarkerRef.value!.style.left = `${props.getLeft({ position, beat, player })}px`;
+			const left = props.getLeft({ position, beat, player });
+			positionMarkerRef.value!.style.left = `${left}px`;
 			if (scroll) {
-				scrollToElement(positionMarkerRef.value!, true, force);
+				scrollToElement(positionMarkerRef.value!, true, force, left);
 			}
 		}
 	};
