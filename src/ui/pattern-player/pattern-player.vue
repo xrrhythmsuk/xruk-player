@@ -69,7 +69,8 @@
 			.replace(/\n/g, "<br>");
 	});
 
-	const playerRef = ref<BeatboxReference>(props.player || createBeatbox(`${props.tuneName}+${props.patternName}`, true));
+	const playerRef = ref<BeatboxReference>(props.player || createBeatbox(true));
+
 	const playbackSettings = ref<PlaybackSettings>({
 		...normalizePlaybackSettings(state.value.playbackSettings),
 		speed: pattern.value.speed,
@@ -376,7 +377,6 @@
 			</table>
 
 			<AbstractPlayer
-				:identifier="`${tuneName}+${patternName}`"
 				:player="playerRef"
 				:rawPattern="rawPattern"
 				:playbackSettings="playbackSettings"

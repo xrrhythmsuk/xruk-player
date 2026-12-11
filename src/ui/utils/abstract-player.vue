@@ -2,7 +2,7 @@
 	import Beatbox from 'beatbox.js';
 	import { computed, onBeforeUnmount, ref, watch, watchSyncEffect } from 'vue';
 	import config from '../../config';
-	import { BeatboxReference, createBeatbox, getPlayerById, getPlayerReferenceById, RawPatternWithUpbeat } from '../../services/player';
+	import { BeatboxReference, createBeatbox, getPlayerById, RawPatternWithUpbeat } from '../../services/player';
 	import { scrollToElement } from '../../services/utils';
 	import { PlaybackSettings } from '../../state/playbackSettings';
 
@@ -13,7 +13,6 @@
 	}
 
 	const props = defineProps<{
-		identifier: string;
 		player?: BeatboxReference;
 		rawPattern: RawPatternWithUpbeat;
 		playbackSettings: PlaybackSettings;
@@ -27,7 +26,7 @@
 	const positionMarkerRef = ref<HTMLElement>();
 
 	const playerRef = ref<BeatboxReference>();
-	const playerInst = computed(() => playerRef.value && getPlayerById(playerRef.value.key));
+	const playerInst = computed(() => playerRef.value && getPlayerById(playerRef.value.id));
 
 	const updatePosition = (scroll: boolean, force = false) => {
 		const player = getOrCreatePlayer();
@@ -60,8 +59,10 @@
 		updatePosition(false);
 	};
 
-	watch([() => props.player, () => props.identifier], () => {
-		playerRef.value = props.player || getPlayerReferenceById(props.identifier) || undefined;
+	watch(() => props.player, () => {
+		if (props.player) {
+			playerRef.value = props.player;
+		}
 	}, { immediate: true });
 
 	watchSyncEffect((onCleanup) => {
@@ -83,7 +84,7 @@
 
 	const getOrCreatePlayer = (): Beatbox => {
 		if (!playerRef.value) {
-			playerRef.value = createBeatbox(props.identifier, false);
+			playerRef.value = createBeatbox(false);
 		}
 		return playerInst.value!;
 	};

@@ -10,7 +10,7 @@ import { decode } from "base64-arraybuffer";
 import { reactive } from "vue";
 
 export interface BeatboxReference {
-	key: string;
+	id: number;
 	playing: boolean;
 	customPosition: boolean;
 }
@@ -31,12 +31,10 @@ for(const i in audioFiles) {
 	void Beatbox.registerInstrument(`${m[1]}_${String.fromCodePoint(parseInt(m[2], 16))}`, decompressed.buffer as ArrayBuffer);
 }
 
-const players: {
-	[id: string]: BeatboxReference;
-} = { };
+let currentNumber = 0;
 
-const playerInstances: {
-	[id: string]: Beatbox;
+const players: {
+	[id: number]: Beatbox;
 } = { };
 
 declare module "beatbox.js" {
@@ -52,13 +50,9 @@ class CustomBeatbox extends Beatbox {
 	}
 }
 
-export function createBeatbox(key: string, repeat: boolean): BeatboxReference {
-	if (players[key]) {
-		return players[key];
-	}
-
+export function createBeatbox(repeat: boolean): BeatboxReference {
 	const reference: BeatboxReference = reactive({
-		key,
+		id: currentNumber++,
 		playing: false,
 		customPosition: false
 	});
@@ -75,8 +69,7 @@ export function createBeatbox(key: string, repeat: boolean): BeatboxReference {
 	player.on("setPosition", () => {
 		reference.customPosition = reference.playing || player._position != 0
 	});
-	players[key] = reference;
-	playerInstances[key] = player;
+	players[reference.id] = player;
 
 	return reference;
 }
@@ -201,16 +194,12 @@ export function songToBeatbox(song: SongParts, state: State, playbackSettings: P
 }
 
 export function stopAllPlayers(): void {
-	for(const id of Object.keys(playerInstances) as unknown as string[]) {
-		playerInstances[id].stop();
-		playerInstances[id].setPosition(0);
+	for(const id of Object.keys(players) as unknown as number[]) {
+		void players[id].stop();
+		players[id].setPosition(0);
 	}
 }
 
-export function getPlayerById(id: string): Beatbox {
-	return playerInstances[id] || null;
-}
-
-export function getPlayerReferenceById(id: string): BeatboxReference {
+export function getPlayerById(id: number): Beatbox {
 	return players[id] || null;
 }

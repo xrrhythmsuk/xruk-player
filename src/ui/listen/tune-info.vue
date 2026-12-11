@@ -70,7 +70,7 @@
 	const handleDownload = (patternName: string, playerRef: BeatboxReference) => {
 		void download({
 			type: ExportType.MP3,
-			player: getPlayerById(playerRef.key),
+			player: getPlayerById(playerRef.id),
 			filename: `${props.tuneName} - ${patternName}`
 		});
 	};
