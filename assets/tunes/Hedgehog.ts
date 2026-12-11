@@ -4,6 +4,7 @@ export default {
     descriptionFilename: "hedgehog",
     speed: 100,
     sheet,
+    video: "https://peertube.wtf/videos/embed/mijN8KzWRZoy8xo9Xp2je8",
     patterns: {
         Tune: {
             loop: true,
