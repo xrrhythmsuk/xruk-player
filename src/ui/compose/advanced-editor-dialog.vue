@@ -35,7 +35,7 @@
 		description: z.string().optional()
 	});
 
-	const customTunes = computed(() => getSortedTuneList(state.value).filter((tuneName) => tuneIsInCategory(state.value.tunes[tuneName], "custom")));
+	const allTunes = computed(() => getSortedTuneList(state.value));
 
 	const selectedTune = ref<string>();
 
@@ -125,7 +125,7 @@
 						<label class="form-label">{{i18n.t("advanced-editor-dialog.pick-tune")}}</label>
 						<select class="form-select" @change="selectTune(($event.target as HTMLSelectElement).value)">
 							<option value="" disabled :selected="!selectedTune">{{i18n.t("advanced-editor-dialog.pick-tune-placeholder")}}</option>
-							<option v-for="tuneName in customTunes" :key="tuneName" :value="tuneName" :selected="tuneName === selectedTune">{{getLocalizedDisplayName(state.tunes[tuneName].displayName || tuneName)}}</option>
+							<option v-for="tuneName in allTunes" :key="tuneName" :value="tuneName" :selected="tuneName === selectedTune">{{getLocalizedDisplayName(state.tunes[tuneName].displayName || tuneName)}}</option>
 						</select>
 
 						<textarea

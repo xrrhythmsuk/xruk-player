@@ -173,6 +173,9 @@ export function compressPattern(pattern: Pattern, originalPattern?: Pattern, enc
 			if(!words || words.every((word) => !word))
 				continue;
 
+			if(originalPattern != null && isEqual(words, originalPattern.mnemonics?.[instr]))
+				continue;
+
 			const outWords: Array<string> = [ ];
 			const strokes = pattern[instr] || [ ];
 			for(let i=0; i<Math.max(words.length, strokes.length); i++) {
