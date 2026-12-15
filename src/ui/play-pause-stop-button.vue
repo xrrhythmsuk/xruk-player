@@ -25,10 +25,8 @@
 	};
 
 	const stop = () => {
-		if(player.value.playing) {
-			void player.value.stop();
-			track('player_playback_stopped');
-		}
+		stopAllPlayers();
+		track('player_playback_stopped');
 		player.value.setPosition(0);
 	};
 </script>
