@@ -315,10 +315,10 @@ export default {
 		},
 		'Pale Horse (Draft), Break 2': {
 			loop: true,
+			metronome: true,
 			ls: 'XX    XX  X     XX    XX  X XXXX',
 			ms: '@ls',
-			hs: '@ls',
-			sh: 'X   .   .   .   X   .   .   .   '
+			hs: '@ls'
 		},
 		'Pale Horse (Draft), Tune (Surdos Break 2)': {
 			loop: true,
@@ -377,8 +377,8 @@ export default {
 		},
 		'Tam Up (Hedgehog)': {
 			time: 6,
+			metronome: true,
 			ta: 'X X X X X X X X X X X X X           X  X  X',
-			sh: 'X     .     .     .     X     .     .     .     ',
 			mnemonics: {  ta: "1 and a 2 and a 3 and a 4 and a Stop I'm a hog" }
 		},
 		'Copycat Break (one example)': {
