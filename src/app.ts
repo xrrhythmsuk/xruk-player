@@ -4,7 +4,8 @@ import "./bootstrap";
 import "./app.scss";
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import Overview from "./ui/overview.vue"
-import { registerServiceWorker } from "./services/service-worker"
+import { unregisterDevelopmentServiceWorkers } from "./services/service-worker"
+import { loadAudioFiles } from "./services/player"
 import { library } from '@fortawesome/fontawesome-svg-core'
 import {
 	faBars,
@@ -48,9 +49,9 @@ import Vue3TouchEvents, { Vue3TouchEventsOptions } from "vue3-touch-events"
 import { ensurePersistentStorage, reactiveLocalStorage } from "./services/localStorage"
 import { reactiveLocationHash } from "./services/router"
 import { theme } from "./services/bootstrap";
-import { trackException, trackLog } from "./services/analytics"
+import { startAnalytics, trackException, trackLog } from "./services/analytics"
 
-registerServiceWorker()
+unregisterDevelopmentServiceWorkers()
 
 library.add(faBars,
 	faCaretDown,
@@ -110,27 +111,34 @@ const Root = defineComponent({
 	}
 })
 
-try {
-	const app = createApp(Root, { config: { performance: true } })
+async function bootstrap(): Promise<void> {
+	try {
+		await loadAudioFiles();
 
-	app.config.errorHandler = (error) => {
-		trackException(error)
-		trackLog('error', 'vue error boundary reached', { source: 'vue_error_handler' })
+		const app = createApp(Root, { config: { performance: true } })
+
+		app.config.errorHandler = (error) => {
+			trackException(error)
+			trackLog('error', 'vue error boundary reached', { source: 'vue_error_handler' })
+		}
+
+		app
+			.use<Vue3TouchEventsOptions>(Vue3TouchEvents, {})
+			.component('fa', FontAwesomeIcon)
+			.mount('#app')
+
+		trackLog('info', 'application mounted', { app_component: 'root' })
+		startAnalytics()
 	}
+	catch (e) {
+		console.error("Error during app initialization:", e);
+	}
+	finally {
+		document.getElementById('loading')?.remove();
+	}
+}
 
-	app
-		.use<Vue3TouchEventsOptions>(Vue3TouchEvents, {})
-		.component('fa', FontAwesomeIcon)
-		.mount('#app')
-
-	trackLog('info', 'application mounted', { app_component: 'root' })
-}
-catch (e) {
-	console.error("Error during app initialization:", e);
-}
-finally { 
-	document.getElementById('loading')!.remove();
-}
+void bootstrap();
 
 declare module "vue" {
 	export interface GlobalDirectives {
