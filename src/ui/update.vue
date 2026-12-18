@@ -1,25 +1,27 @@
 <script lang="ts" setup>
-	import { onBeforeUnmount, onMounted, ref } from "vue";
+	import { ref } from "vue";
+	import { useRegisterSW } from "virtual:pwa-register/vue";
 	import config from "../config";
 	import { T, useI18n } from "../services/i18n";
 
 	const i18n = useI18n();
 
-	let show = ref(false);
+	const show = ref(false);
 
-	const handleMessage = (event: MessageEvent) => {
-		if(event.data === "bb-refresh") {
+	const { updateServiceWorker } = useRegisterSW({
+		immediate: true,
+		onNeedRefresh() {
 			show.value = true;
+		},
+		onRegisterError(error: Error) {
+			// eslint-disable-next-line no-console
+			console.error("Error registering service worker", error.stack || error);
 		}
+	});
+
+	const handleRefresh = () => {
+		void updateServiceWorker(true);
 	};
-
-	onMounted(() => {
-		navigator.serviceWorker.addEventListener("message", handleMessage);
-	});
-
-	onBeforeUnmount(() => {
-		navigator.serviceWorker.removeEventListener("message", handleMessage);
-	});
 </script>
 
 <template>
@@ -28,7 +30,7 @@
 			{{i18n.t("update.new-version", { appName: config.appName })}}<br />
 			<T k="update.refresh">
 				<template #refresh>
-					<a href="javascript:location.reload()" draggable="false">{{i18n.t("update.refresh-refresh")}}</a>
+					<a href="javascript:" draggable="false" @click.prevent="handleRefresh">{{i18n.t("update.refresh-refresh")}}</a>
 				</template>
 			</T>
 			<button type="button" class="btn-close" :aria-label="i18n.t('general.dialog-close')" @click="show = false" data-ph-capture-attribute-action="close"></button>

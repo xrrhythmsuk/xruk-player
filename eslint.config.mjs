@@ -35,7 +35,7 @@ export default tseslint.config({
 
 	rules: {
 		"@typescript-eslint/explicit-module-boundary-types": ["warn", { "allowArgumentsExplicitlyTypedAsAny": true }],
-		"import/no-unresolved": ["error", { "ignore": [ "\\?raw$", "virtual:audioFiles" ], "caseSensitive": true }],
+		"import/no-unresolved": ["error", { "ignore": [ "\\?raw$", "^virtual:pwa-register" ], "caseSensitive": true }],
 		"import/no-extraneous-dependencies": ["error"],
 		"@typescript-eslint/no-unused-vars": ["warn", { "args": "none" }],
 		"import/no-named-as-default": "off",
