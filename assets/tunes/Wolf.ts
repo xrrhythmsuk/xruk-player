@@ -40,6 +40,7 @@ export default {
         },
         "Break 1": {
             upbeat: 1,
+            repeatUpbeat: true,
             ls: 'XX X X X X       ',
             ms: '@ls',
             hs: '@ls',
