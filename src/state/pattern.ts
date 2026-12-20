@@ -159,6 +159,9 @@ export function compressPattern(pattern: Pattern, originalPattern?: Pattern, enc
 	if(originalPattern == null ? (pattern.loop != false) : (pattern.loop != originalPattern.loop)) {
 		ret.loop = pattern.loop;
 	}
+	if(originalPattern == null ? (pattern.repeatUpbeat != false) : (pattern.repeatUpbeat != originalPattern.repeatUpbeat)) {
+		ret.repeatUpbeat = pattern.repeatUpbeat;
+	}
 	if(pattern.displayName != null && pattern.displayName != originalPattern?.displayName) {
 		ret.displayName = pattern.displayName;
 	}
@@ -267,6 +270,8 @@ export function patternFromCompressed(encodedPatternObject: CompressedPattern, o
 		ret.speed = encodedPatternObject.speed;
 	if(encodedPatternObject.loop != null)
 		ret.loop = encodedPatternObject.loop;
+	if(encodedPatternObject.repeatUpbeat != null)
+		ret.repeatUpbeat = encodedPatternObject.repeatUpbeat;
 	if(encodedPatternObject.displayName != null)
 		ret.displayName = encodedPatternObject.displayName;
 	if(encodedPatternObject.description != null)
