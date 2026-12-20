@@ -32,5 +32,5 @@ export default {
            mnemonics: {  re: "A ti-ny li-ttle A ti-ny li-ttle A ti-ny li-ttle Hedge-hog Hedge-hog" }
         }
     },
-    exampleSong: [ { tuneName: "Core Breaks", patternName: "Whistle in" }, "Tune", "Tune", {tuneName: "Core Breaks", patternName: "A Break"}, "Tune", "Tune"]
+    exampleSong: ["Tune", "Tune", {tuneName: "Core Breaks", patternName: "A Break"}, "Tune", "Tune"]
 }
