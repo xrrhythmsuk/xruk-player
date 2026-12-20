@@ -81,5 +81,5 @@ export default {
             }
         }
     },
-    exampleSong: [ { tuneName: "Core Breaks", patternName: "Whistle in" }, "Tune", "Karla Break (Karla)", "Tune", "Progressive Karla (Karla)", "Tune", "Break 2", "Tune", "Break 2 Inverted", "Tune"]
+    exampleSong: ["Tune", "Karla Break (Karla)", "Tune", "Progressive Karla (Karla)", "Tune", "Break 2", "Tune", "Break 2 Inverted", "Tune"]
 }
