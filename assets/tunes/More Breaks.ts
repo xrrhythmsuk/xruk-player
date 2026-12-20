@@ -71,6 +71,7 @@ export default {
         'Little Cat': {
             loop: true,
             upbeat: 2,
+            repeatUpbeat: true,
             metronome: true,
             description: "*Conga sign with air quotes in other hand*\nAn accompanying line usually used for backpack",
             re: "X X     X X X X X   X X X X   X   X X X X X   X                   ",
@@ -98,6 +99,7 @@ export default {
             displayName: "e.g. everybody Conga/Little Cat",
             loop: true,
             upbeat: 2,
+            repeatUpbeat: true,
             description: "*Conga sign with air quotes in other hand*\nExample combination of Conga and Little Cat",
             ls: "  X     X X   X X X     X X   X X X   X   X   X   X   X   X   X   ",
             ms: "@ls",
