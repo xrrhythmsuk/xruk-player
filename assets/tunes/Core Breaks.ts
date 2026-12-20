@@ -2,38 +2,38 @@ import {  repeat, stretch } from "../../src/tuneHelper";
 import sheet from "./core-breaks.pdf?no-inline"
 
 export default {
-    displayName: "Core Breaks and Signs",
-    categories: ["breaks", "onesurdo", "easy", "medium", "tricky"],
-    descriptionFilename: "core-breaks",
-    speed: 100,
-    sheet,
-    video: undefined,
-    patterns: {
-        'Whistle in': {
-            description: "*Whistle and count on your fingers*\n1, 2, 1 2 3 4 (two bars)",
-            ot: 'y       y       y   y   y   y   '
-        },
-        'Whistle in (long)': {
-            description: "*Whistle and count on your fingers*\n1... 2... 1, 2, 1 2 3 4 (four bars)",
-            ot: 'y               y               y       y       y   y   y   y   '
-	},
-        'Whistle in (short)': {
-            ot: 'y   y   y   y   '
-        },
-        'Silence': {
-            description: "*Hold up 4 fingers*\nFour silent beats (1 bar)",
-            ls: repeat(16, ' ')
-        },
-        'Silence 2x': {
-            description: "*Hold up 8 fingers*\nEight silent beats (2 bars)",
-            ls: repeat(32, ' ')
-        },
-        'Silence 4x': {
-            description: "*8 fingers pointing down*\nSixteen silent beats (4 bars)",
-            ls: repeat(64, ' ')
-        },
-	'4 Hits': {
-            description: "*Fist and 4 horizontal fingers*\nHit four beats",
+	displayName: "Core Breaks and Signs",
+	categories: ["breaks", "onesurdo", "easy", "medium", "tricky"],
+	descriptionFilename: "core-breaks",
+	speed: 100,
+	sheet,
+	video: "https://peertube.wtf/videos/embed/mijN8KzWRZoy8xo9Xp2je8?start=6m56s",
+	patterns: {
+		'Whistle in': {
+			description: "*Whistle and count on your fingers*\n1, 2, 1 2 3 4 (two bars)",
+			ot: 'y       y       y   y   y   y   '
+		},
+		'Whistle in (long)': {
+			description: "*Whistle and count on your fingers*\n1... 2... 1, 2, 1 2 3 4 (four bars)",
+			ot: 'y               y               y       y       y   y   y   y   '
+		},
+		'Whistle in (short)': {
+			ot: 'y   y   y   y   '
+		},
+		'Silence': {
+			description: "*Hold up 4 fingers*\nFour silent beats (1 bar)",
+			ls: repeat(16, ' ')
+		},
+		'Silence 2x': {
+			description: "*Hold up 8 fingers*\nEight silent beats (2 bars)",
+			ls: repeat(32, ' ')
+		},
+		'Silence 4x': {
+			description: "*8 fingers pointing down*\nSixteen silent beats (4 bars)",
+			ls: repeat(64, ' ')
+		},
+		'4 Hits': {
+			description: "*Fist and 4 horizontal fingers*\nHit four beats",
             ls: repeat(4, 'X   '),
             ms: "@ls",
             hs: "@ls",
@@ -42,9 +42,9 @@ export default {
             ta: "@ls",
             ag: "@ls",
             sh: "@ls"
-	},
-	'8 Hits': {
-            description: "*Fist and 4 horizontal fingers turning*\nHit eight beats",
+		},
+		'8 Hits': {
+			description: "*Fist and 4 horizontal fingers turning*\nHit eight beats",
             ls: repeat(8, 'X   '),
             ms: "@ls",
             hs: "@ls",
@@ -53,8 +53,8 @@ export default {
             ta: "@ls",
             ag: "@ls",
             sh: "@ls"
-	},
-        "Clave": {
+		},
+		'Clave': {
             description: "*Finger and thumb U*\nUsually pronounced CLAH-vay",
             ls: 'X  X  X   X X   ',
             ms: '@ls',
@@ -66,7 +66,7 @@ export default {
             sh: '@ls',
             mnemonics: {  ls: "Shut the sy-stem down" }
         },
-        "Clave 2x": {
+        'Clave 2x': {
             description: "*Clave sign in each hand*\nTwo bars of clave",
             ls: repeat(2, 'X  X  X   X X   '),
             ms: '@ls',
@@ -78,7 +78,7 @@ export default {
             sh: '@ls',
             mnemonics: {  ls: "Shut the sy-stem down Shut the sy-stem down" }
         },
-        "Clave 4x": {
+        'Clave 4x': {
             displayName: "Clave 4x soft to loud",
             description: "*Clave and 4 horizontal fingers, all rising*\nFour bars of clave going from quiet to loud",
             ls: repeat(4, 'X  X  X   X X   '),
@@ -115,7 +115,7 @@ export default {
             ag: '@ta',
             sh: '@ls'
         },
-	'Karla Clave': {
+		'Karla Clave': {
             displayName: 'e.g. Karla + Clave',
             description: "*Karla Break sign, then Clave sign*\nKarla Break with the last bar replaced by clave",
             ls: repeat(12, 'XXXX') + 'X  X  X   X X   ',
@@ -140,7 +140,7 @@ export default {
             sh: "@ls",
             ot: repeat(4, "  B C F   G H I             A   "),
             mnemonics: {  ot: repeat(4, "Ex-tinc-tion Re-bell-ion Hey! ") }
-	},
+		},
         'A Break': {
             description: "*Forearms make an upside-down V*\nTry changing the shout for specific actions!",
             ls: 'X               ',
