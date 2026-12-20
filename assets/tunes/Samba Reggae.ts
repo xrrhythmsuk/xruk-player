@@ -115,6 +115,7 @@ export default {
         },
         'Circle Break': {
             upbeat: 1,
+            repeatUpbeat: true,
             ls: repeat(3, '           X X  ') + ' ' + repeat(4, '    ') + repeat(3, 'X  X  X   X X   ') + 'X  X  X   X X X ',
             ms: '@ls',
             hs: '@ls',
@@ -135,6 +136,7 @@ export default {
             displayName: 'Circle Break (for Reggae Samba)',
             time: 3,
             upbeat: 1,
+            repeatUpbeat: true,
             ls: repeat(3, '                X  X    ') + ' ' + repeat(4, '      ') + repeat(3, 'X    X   X     X  X     ') + 'X    X   X     X  X  X  ',
             ms: '@ls',
             hs: '@ls',
