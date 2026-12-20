@@ -53,8 +53,10 @@
 	}));
 
 	const songParts = computed((): SongParts => {
-		let i = 0;
-		const result : SongParts = {}
+		let i = 2;
+		const result = {
+			0: allInstruments([ "Core Breaks", "Whistle in" ])
+		} as SongParts;
 		for(const part of normalizedSong.value) {
 			result[i] = allInstruments([ part.tuneName, part.patternName ], part.instruments);
 			i += part.length / 4;
