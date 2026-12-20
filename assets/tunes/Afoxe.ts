@@ -140,5 +140,5 @@ export default <Tune>{
             sh: '................................'
         }
     },
-    exampleSong: [ { tuneName: "Core Breaks", patternName: "Whistle in" }, "Tune", "Tune", "Break 1", "Tune", "Tune", "Tam Line", "Tune", "Tune", "Long call", "Tune", "Tune", "Tune Break 2", "Tune", "Tune", "Tune Break 3"]
+    exampleSong: ["Tune", "Tune", "Break 1", "Tune", "Tune", "Tam Line", "Tune", "Tune", "Long call", "Tune", "Tune", "Tune Break 2", "Tune", "Tune", "Tune Break 3"]
 }
