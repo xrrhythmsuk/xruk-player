@@ -79,6 +79,7 @@ export default {
         },
         'Call Break (Intro)': {
             upbeat: 1,
+            repeatUpbeat: true,
             ls: repeat(4, '         XX XX  ') + '                     X X X X XX X    X X   X X   ' +
                 repeat(3, 'X                   X X X X XX X    X X   X X   ') + repeat(2, 'X  rX r X  rX r '),
             ms: '@ls',
