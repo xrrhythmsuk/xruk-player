@@ -22,7 +22,7 @@
 		length: z.number().optional(),
 		time: z.number().optional(),
 		upbeat: z.number().optional(),
-		repeatUpbeat: z.boolean.optional(),
+		repeatUpbeat: z.boolean().optional(),
 		speed: z.number().optional(),
 		loop: z.boolean().optional(),
 		metronome: z.boolean().optional(),
