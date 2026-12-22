@@ -112,8 +112,8 @@ export function patternToBeatbox(pattern: Pattern, playbackSettings: PlaybackSet
 			if(isEnabled(instr, playbackSettings.headphones, playbackSettings.mute) && pattern[instr]) {
 				let strokeType = pattern[instr][i];
 
-				if(playbackSettings.loop) {
-					// Put upbeat at the end of pattern
+				if(playbackSettings.loop && pattern.repeatUpbeat) {
+					// Put upbeat at the end of pattern if repeating
 
 					let upbeatStart = pattern[instr].slice(0, pattern.upbeat).findIndex((stroke) => (stroke && stroke != " "));
 					if(upbeatStart != -1 && i >= pattern.length * pattern.time + upbeatStart)

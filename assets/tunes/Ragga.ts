@@ -132,5 +132,5 @@ export default {
             sh: repeat(4, 'X.X.X.X.'),
         }
     },
-    exampleSong: [ { tuneName: "Core Breaks", patternName: "Whistle in" }, "Tune", "Tune", "Kickback 1", "Kickback 1", "Kickback 1", "Kickback 1", "Kickback 2", "Kickback 2", "Kickback 2", "Kickback 2", "Break 2", "Tune", "Tune", "Break 1", "Tune", "Tune", "Break 2", "Tune", "Tune", "Break 3", "Tune", "Tune", "Tune Surdos Zorro", "Tune Surdos Zorro", "Zorro Break", "Zorro Break", "Break 1" ]
+    exampleSong: ["Tune", "Tune", "Kickback 1", "Kickback 1", "Kickback 1", "Kickback 1", "Kickback 2", "Kickback 2", "Kickback 2", "Kickback 2", "Break 2", "Tune", "Tune", "Break 1", "Tune", "Tune", "Break 2", "Tune", "Tune", "Break 3", "Tune", "Tune", "Tune Surdos Zorro", "Tune Surdos Zorro", "Zorro Break", "Zorro Break", "Break 1" ]
 }

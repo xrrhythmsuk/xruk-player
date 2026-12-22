@@ -71,6 +71,7 @@ export default {
         'Little Cat': {
             loop: true,
             upbeat: 2,
+            repeatUpbeat: true,
             metronome: true,
             description: "*Conga sign with air quotes in other hand*\nAn accompanying line usually used for backpack",
             re: "X X     X X X X X   X X X X   X   X X X X X   X                   ",
@@ -98,6 +99,7 @@ export default {
             displayName: "e.g. everybody Conga/Little Cat",
             loop: true,
             upbeat: 2,
+            repeatUpbeat: true,
             description: "*Conga sign with air quotes in other hand*\nExample combination of Conga and Little Cat",
             ls: "  X     X X   X X X     X X   X X X   X   X   X   X   X   X   X   ",
             ms: "@ls",
@@ -107,7 +109,7 @@ export default {
             ta: "X X     X X X X X   X X X X   X   X X X X X   X                   ",
             ag: "@ta",
             sh: "@ta",
-            volumeHack: {  sn: { 0: .2, 4: .4, 8: .7, 12: 1, 32: .2, 36: .4, 40: 0.7, 44: 1 } }
+            volumeHack: {  sn: Object.assign(crescendo(17, 2), crescendo(17, 34)) }
         },
         'Bunny Ears': {
             description: "*Arms forward over your head*\nOften used to speed up or slow down a band if the song doesn’t have a call break",

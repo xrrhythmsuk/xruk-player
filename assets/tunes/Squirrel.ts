@@ -27,6 +27,7 @@ export default {
         },
         'Break 1': {
             upbeat: 1,
+            repeatUpbeat: true,
             ls: 'XX X X X X X X X ',
             ms: '@ls',
             hs: '@ls',
@@ -68,5 +69,5 @@ export default {
             }
         }
     },
-    exampleSong: [ { tuneName: "Core Breaks", patternName: "Whistle in" }, "Tune", "Tune", "Tune", "Tune", "Break 1", "Tune", "Tune", "Tune", "Tune", "Break 2", "Tune", "Tune", "Tune", "Tune", "Break 3", "Break 3", "Tune", "Tune", "Tune", "Tune"]
+    exampleSong: ["Tune", "Tune", "Tune", "Tune", "Break 1", "Tune", "Tune", "Tune", "Tune", "Break 2", "Tune", "Tune", "Tune", "Tune", "Break 3", "Break 3", "Tune", "Tune", "Tune", "Tune"]
 }

@@ -59,5 +59,5 @@ export default {
             }
         }
     },
-    exampleSong: [ { tuneName: "Core Breaks", patternName: "Whistle in" }, "Tune", "Break 2", "Tune", "Call Break", "Tune"]
+    exampleSong: ["Tune", "Break 2", "Tune", "Call Break", "Tune"]
 }

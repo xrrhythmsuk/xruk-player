@@ -31,6 +31,7 @@ export default {
         },
         'Break 1': {
             upbeat: 3,
+			repeatUpbeat: true,
             ls: "X XX  X  X XX X",
             ms: "@ls",
             hs: "@ls",
@@ -60,6 +61,7 @@ export default {
         },
         'Break 2': {
             upbeat: 1,
+			repeatUpbeat: true,
             ls: " " + repeat(4, "                  X     "),
             ms: "@ls",
             hs: "@ls",
@@ -88,5 +90,5 @@ export default {
             }
         }
     },
-    exampleSong: [ { tuneName: "Core Breaks", patternName: "Whistle in" }, "Tune", { patternName: "Tune", length: 8 }, "Break 1", "Tune", "Call Break", "Tune", "Break 2", "Tune", "Break 3"]
+    exampleSong: ["Tune", { patternName: "Tune", length: 8 }, "Break 1", "Tune", "Call Break", "Tune", "Break 2", "Tune", "Break 3"]
 }

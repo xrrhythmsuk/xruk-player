@@ -148,10 +148,10 @@ const config: Config = {
 	},
 
 	strokesDescription: {
-		"X": () => "Hit",
-		"r": () => "Hit on rim or side",
-		"o": () => "Low bell",
-		"a": () => "High bell",
+		"X": () => getI18n().t("config.stroke-description-X"),
+		"r": () => getI18n().t("config.stroke-description-ri"),
+		"o": () => getI18n().t("config.stroke-description-o"),
+		"a": () => getI18n().t("config.stroke-description-a"),
 		"h": () => getI18n().t("config.stroke-description-hd"),
 		"0": () => getI18n().t("config.stroke-description-0"),
 		"s": () => getI18n().t("config.stroke-description-sil"),

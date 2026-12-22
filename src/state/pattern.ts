@@ -51,6 +51,7 @@ const patternPropertiesValidator = z.object({
 	speed: z.number().default(() => config.defaultSpeed),
 	upbeat: z.number().default(0),
 	loop: z.boolean().default(false),
+	repeatUpbeat: z.boolean().default(false),
 	metronome: z.boolean().default(false),
 	displayName: z.string().optional(),
 	description: z.string().optional(),
@@ -157,6 +158,12 @@ export function compressPattern(pattern: Pattern, originalPattern?: Pattern, enc
 	}
 	if(originalPattern == null ? (pattern.loop != false) : (pattern.loop != originalPattern.loop)) {
 		ret.loop = pattern.loop;
+	}
+	if(originalPattern == null ? (pattern.metronome != false) : (pattern.metronome != originalPattern.metronome)) {
+		ret.metronome = pattern.metronome;
+	}
+	if(originalPattern == null ? (pattern.repeatUpbeat != false) : (pattern.repeatUpbeat != originalPattern.repeatUpbeat)) {
+		ret.repeatUpbeat = pattern.repeatUpbeat;
 	}
 	if(pattern.displayName != null && pattern.displayName != originalPattern?.displayName) {
 		ret.displayName = pattern.displayName;
@@ -269,6 +276,10 @@ export function patternFromCompressed(encodedPatternObject: CompressedPattern, o
 		ret.speed = encodedPatternObject.speed;
 	if(encodedPatternObject.loop != null)
 		ret.loop = encodedPatternObject.loop;
+	if(encodedPatternObject.metronome != null)
+		ret.metronome = encodedPatternObject.metronome;
+	if(encodedPatternObject.repeatUpbeat != null)
+		ret.repeatUpbeat = encodedPatternObject.repeatUpbeat;
 	if(encodedPatternObject.displayName != null)
 		ret.displayName = encodedPatternObject.displayName;
 	if(encodedPatternObject.description != null)

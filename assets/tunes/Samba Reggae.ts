@@ -115,6 +115,7 @@ export default {
         },
         'Circle Break': {
             upbeat: 1,
+            repeatUpbeat: true,
             ls: repeat(3, '           X X  ') + ' ' + repeat(4, '    ') + repeat(3, 'X  X  X   X X   ') + 'X  X  X   X X X ',
             ms: '@ls',
             hs: '@ls',
@@ -135,6 +136,7 @@ export default {
             displayName: 'Circle Break (for Reggae Samba)',
             time: 3,
             upbeat: 1,
+            repeatUpbeat: true,
             ls: repeat(3, '                X  X    ') + ' ' + repeat(4, '      ') + repeat(3, 'X    X   X     X  X     ') + 'X    X   X     X  X  X  ',
             ms: '@ls',
             hs: '@ls',
@@ -185,5 +187,5 @@ export default {
             sh: '................'
         }
     },
-    exampleSong: [ { tuneName: "Core Breaks", patternName: "Whistle in" }, "Tune", "Tune", "Tune", "Tune", "Break 2", "Tune", "Tune", "Tune", "Tune", "Break 1", "Tune", "Tune", "Tune (Whistle in Whistle Break)", "Whistle Break", "Whistle Break", { tuneName: "Core Breaks", patternName: "Clave" }, "Tune", "Tune", "Tune", "Tune", "Break 3", "Tune", "Tune", "Tune", "Tune", "Circle Break Reggae Samba", "Tune Reggae Samba", "Tune Reggae Samba", "Tune Reggae Samba", "Tune Reggae Samba", "Circle Break", "Tune", "Tune", "Tune", "Tune", "SOS Break", "Tune SOS Repi", "Tune SOS Repi", "Tune SOS Repi", "Tune SOS Repi"]
+    exampleSong: ["Tune", "Tune", "Tune", "Tune", "Break 2", "Tune", "Tune", "Tune", "Tune", "Break 1", "Tune", "Tune", "Tune (Whistle in Whistle Break)", "Whistle Break", "Whistle Break", { tuneName: "Core Breaks", patternName: "Clave" }, "Tune", "Tune", "Tune", "Tune", "Break 3", "Tune", "Tune", "Tune", "Tune", "Circle Break Reggae Samba", "Tune Reggae Samba", "Tune Reggae Samba", "Tune Reggae Samba", "Tune Reggae Samba", "Circle Break", "Tune", "Tune", "Tune", "Tune", "SOS Break", "Tune SOS Repi", "Tune SOS Repi", "Tune SOS Repi", "Tune SOS Repi"]
 }
